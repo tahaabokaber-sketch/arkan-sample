@@ -386,3 +386,18 @@ td.no{color:#A7968A}
 .paysteps{display:flex;flex-direction:column;gap:12px;margin-top:14px}
 .paysteps li{display:flex;gap:12px;align-items:baseline;font-size:.92rem;color:var(--ink-3)}
 .paysteps b{font-family:var(--kufi);color:var(--clay);min-width:44px;font-size:1rem}
+
+/* ---------- demo preview ---------- */
+.form-msg strong{display:block;margin-bottom:2px}
+.form-msg .preview{
+  margin-top:10px;background:#fff;border:1px solid #CBE0D3;border-radius:10px;
+  padding:12px 14px;color:var(--ink-3);
+}
+.form-msg .preview__head{
+  font-size:.78rem;font-weight:600;color:var(--ok);letter-spacing:.01em;margin-bottom:6px;
+}
+.form-msg .preview pre{
+  margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);
+  font-size:.86rem;line-height:1.9;
+}
+.form-msg .preview__note{font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.7}
