@@ -1,4 +1,4 @@
-/* أركان — site behaviour: header, mobile menu, reveal, form */
+/* أركان — site behaviour: header, mobile menu, reveal, demo form preview */
 (function () {
   "use strict";
 
@@ -69,18 +69,8 @@
   var msgBox = $("#formMsg");
   var submitBtn = $("#submitBtn");
 
-  function setMsg(kind, html) {
-    if (!msgBox) return;
-    msgBox.className = "form-msg is-show " + (kind === "ok" ? "is-ok" : "is-err");
-    msgBox.innerHTML = html;
-    var copyBtn = msgBox.querySelector("[data-copy]");
-    if (copyBtn) copyBtn.addEventListener("click", function () { copyText(copyBtn.getAttribute("data-copy-text") || "", copyBtn); });
-  }
-
-  function clearMsg() {
-    if (!msgBox) return;
-    msgBox.className = "form-msg";
-    msgBox.innerHTML = "";
+  function escapeHTML(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function copyText(text, btn) {
@@ -106,6 +96,24 @@
     ta.select();
     try { document.execCommand("copy"); done(); } catch (err) { /* nothing else to try */ }
     document.body.removeChild(ta);
+  }
+
+  function setMsg(kind, html) {
+    if (!msgBox) return;
+    msgBox.className = "form-msg is-show " + (kind === "ok" ? "is-ok" : "is-err");
+    msgBox.innerHTML = html;
+    var copyBtn = msgBox.querySelector("[data-copy]");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        copyText(copyBtn.getAttribute("data-copy-text") || "", copyBtn);
+      });
+    }
+  }
+
+  function clearMsg() {
+    if (!msgBox) return;
+    msgBox.className = "form-msg";
+    msgBox.innerHTML = "";
   }
 
   function toLatinDigits(str) {
@@ -179,7 +187,7 @@
 
   function buildText(d) {
     return [
-      "طلب عرض سعر · " + (CFG.companyName || "أركان"),
+      "طلب عرض سعر — " + (CFG.companyName || "أركان"),
       "الاسم: " + d.name,
       "الموبايل: " + d.phone,
       "الخدمة: " + d.service,
@@ -190,28 +198,13 @@
     ].join("\n");
   }
 
-  function waLink(text) {
-    var num = toLatinDigits(CFG.whatsapp || "").replace(/\D/g, "");
-    return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
-  }
-  function mailLink(text) {
-    return "mailto:" + (CFG.email || "") + "?subject=" + encodeURIComponent("طلب عرض سعر · " + (CFG.companyName || "أركان")) + "&body=" + encodeURIComponent(text);
-  }
-
-  function loading(on) {
-    if (!submitBtn) return;
-    submitBtn.disabled = on;
-    submitBtn.style.opacity = on ? ".7" : "";
-    submitBtn.firstChild.nodeValue = on ? " جاري تجهيز الطلب… " : " ابعت الطلب ";
-  }
-
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       clearMsg();
 
       if (form.elements.website && form.elements.website.value !== "") {
-        setMsg("err", "تم رفض الطلب. لو انت شخص حقيقي، ابعتلنا على واتساب مباشرة.");
+        setMsg("err", "تم رفض الطلب. لو انت شخص حقيقي، جرّب تاني.");
         return;
       }
 
@@ -225,44 +218,21 @@
       var data = collect(res.phone);
       var text = buildText(data);
 
-      if (CFG.formEndpoint) {
-        loading(true);
-        var body = {
-          name: data.name, phone: data.phone, service: data.service, plan: data.plan,
-          area: data.area, city: data.city, notes: data.notes,
-          _subject: "طلب عرض سعر جديد · " + data.name
-        };
-        if (CFG.formAccessKey) body.access_key = CFG.formAccessKey;
-        fetch(CFG.formEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(body)
-        }).then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          loading(false);
-          setMsg("ok", "<strong>تم إرسال طلبك.</strong> هنكلمك على " + data.phone + " في نفس يوم العمل. لو حابب تسرّع، ابعت نفس الطلب على واتساب: <a href=\"" + waLink(text) + "\" target=\"_blank\" rel=\"noopener\">اضغط هنا</a>.");
-          form.reset();
-        }).catch(function (err) {
-          loading(false);
-          setMsg("err", "<strong>الإرسال فشل.</strong> السبب: " + (err && err.message ? err.message : "مشكلة في الاتصال") + ". مفيش حاجة اتسجلت. جرّب تبعته على واتساب: <a href=\"" + waLink(text) + "\" target=\"_blank\" rel=\"noopener\">اضغط هنا</a>.");
-        });
-        return;
-      }
-
-      /* no endpoint configured: hand the request to WhatsApp */
-      var url = waLink(text);
-      var win = null;
-      try { win = window.open(url, "_blank"); } catch (err) { win = null; }
-
-      if (!win) {
-        setMsg("err", "<strong>المتصفح منع فتح واتساب.</strong> اضغط على الرابط ده لإرسال الطلب: <a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">افتح واتساب</a>.<div class=\"form-msg__actions\"><button type=\"button\" class=\"btn btn--ghost btn--sm\" data-copy data-copy-text=\"" + escapeAttr(text) + "\">انسخ الطلب</button><a class=\"btn btn--ghost btn--sm\" href=\"" + mailLink(text) + "\">ابعته على الإيميل</a></div>");
-        return;
-      }
-
-      setMsg("ok", "<strong>تم تجهيز طلبك.</strong> كمّل الإرسال في واتساب من النافذة اللي فتحت، الرسالة مكتوبة وجاهزة، مش محتاج تكتب حاجة.<div class=\"form-msg__actions\"><a class=\"btn btn--ghost btn--sm\" href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">افتح واتساب تاني</a><button type=\"button\" class=\"btn btn--ghost btn--sm\" data-copy data-copy-text=\"" + escapeAttr(text) + "\">انسخ الطلب</button><a class=\"btn btn--ghost btn--sm\" href=\"" + mailLink(text) + "\">ابعته على الإيميل</a></div>");
+      setMsg("ok",
+        "<strong>دي معاينة تجريبية للطلب، مفيش أي حاجة اتبعتت.</strong>" +
+        "ده شكل الطلب اللي هيوصل الشركة بالبيانات اللي كتبتها:" +
+        "<div class=\"preview\">" +
+          "<div class=\"preview__head\">معاينة الطلب (نسخة تجريبية)</div>" +
+          "<pre>" + escapeHTML(text) + "</pre>" +
+          "<p class=\"preview__note\">النموذج هنا للعرض بس: البيانات مش بتتبعت لأي جهة، ومش بتتحفظ، ومش بتتفتح في أي تطبيق.</p>" +
+        "</div>" +
+        "<div class=\"form-msg__actions\">" +
+          "<button type=\"button\" class=\"btn btn--ghost btn--sm\" data-copy data-copy-text=\"" +
+            escapeHTML(text).replace(/\n/g, "&#10;") + "\">انسخ المعاينة</button>" +
+        "</div>");
+      if (msgBox) msgBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    /* live clearing of errors */
     ["name", "phone", "service", "city", "area"].forEach(function (n) {
       var el = form.elements[n];
       if (!el) return;
@@ -275,10 +245,6 @@
         }
       });
     });
-  }
-
-  function escapeAttr(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "&#10;");
   }
 
   /* ---------- service / plan preselect ---------- */
@@ -303,27 +269,20 @@
     });
   });
 
-  /* preselect from URL (?service=..&plan=..) */
   (function () {
     if (!form) return;
     var params = new URLSearchParams(window.location.search);
     var service = params.get("service");
     var plan = params.get("plan");
-    var matched = false;
     if (service) {
       $$("option", form.elements.service).forEach(function (o) {
-        if (o.value === service) { form.elements.service.value = service; matched = true; }
+        if (o.value === service) form.elements.service.value = service;
       });
     }
     if (plan) {
       $$("option", form.elements.plan).forEach(function (o) {
-        if (o.value === plan) { form.elements.plan.value = plan; matched = true; }
+        if (o.value === plan) form.elements.plan.value = plan;
       });
-    }
-    if (matched) {
-      var f = form.elements.service;
-      var field = fieldOf(f);
-      if (field) field.classList.remove("is-invalid");
     }
   })();
 })();
