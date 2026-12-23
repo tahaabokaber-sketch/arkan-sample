@@ -39,10 +39,10 @@
     </nav>
 
     <div class="header__cta">
-      <a class="header__phone" href="tel:+201001234567">
+      <span class="header__phone" title="رقم توضيحي للعرض فقط">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-        0100 123 4567
-      </a>
+        <bdi dir="ltr">01X XXX XXXX</bdi>
+      </span>
       <a class="btn btn--clay btn--sm" href="#request">اطلب عرض سعر</a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="فتح القائمة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -73,7 +73,7 @@
   </nav>
   <div class="mobile-menu__foot">
     <a class="btn btn--clay" href="#request">اطلب عرض سعر مجاني</a>
-    <a class="btn btn--ghost" href="tel:+201001234567">اتصل بينا: <bdi dir="ltr">0100 123 4567</bdi></a>
+    <span class="btn btn--ghost">رقم توضيحي: <bdi dir="ltr">01X XXX XXXX</bdi></span>
   </div>
 </div>
 
@@ -319,8 +319,8 @@
             </ul>
             <div class="request__contact">
               <span>أو تواصل معانا مباشرة:</span>
-              <a href="tel:+201001234567">0100 123 4567</a>
-              <a href="mailto:hello@arkan.example">hello@arkan.example</a>
+              <span><bdi dir="ltr">01X XXX XXXX</bdi> (رقم توضيحي، مش خط حقيقي)</span>
+              <span><bdi dir="ltr">hello@arkan.example</bdi></span>
             </div>
           </div>
 
@@ -389,11 +389,11 @@
 
             <div class="form__foot">
               <button class="btn btn--clay btn--block" type="submit" id="submitBtn">
-                ابعت الطلب
+                اعرض معاينة الطلب
                 <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
               </button>
               <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
-              <p class="form__legal">بالضغط على «ابعت الطلب» بياناتك بتوصلنا على واتساب أو على إيميل الشركة، ومش بنستخدمها في أي حاجة تانية.</p>
+              <p class="form__legal">دي نسخة تجريبية: البيانات مش بتتبعت لأي جهة ومش بتتحفظ، واللي بيظهر هو معاينة شكل الطلب بس.</p>
             </div>
           </form>
         </div>
@@ -465,8 +465,8 @@
       <div class="footer__contact">
         <h4>تواصل</h4>
         <ul>
-          <li><a href="tel:+201001234567">0100 123 4567</a></li>
-          <li><a href="mailto:hello@arkan.example">hello@arkan.example</a></li>
+          <li><bdi dir="ltr">01X XXX XXXX</bdi> (رقم توضيحي)</li>
+          <li><bdi dir="ltr">hello@arkan.example</bdi></li>
           <li>السبت – الخميس، 10ص – 6م</li>
           <li>القاهرة والجيزة</li>
         </ul>
@@ -474,7 +474,7 @@
     </div>
     <div class="footer__bottom">
       <span>© 2026 أركان للتشطيبات والديكور. كل الحقوق محفوظة.</span>
-      <span>موقع تجريبي (نموذج أعمال) · أرقام التواصل والعناوين توضيحية.</span>
+      <span>نموذج أعمال توضيحي · الأرقام والعناوين للعرض فقط، والنموذج بيعرض معاينة بس من غير إرسال.</span>
     </div>
   </div>
 </footer>
@@ -488,7 +488,6 @@
   "name": "أركان للتشطيبات والديكور",
   "description": "شركة تشطيبات وديكور داخلي في القاهرة والجيزة: تصميم داخلي، تشطيب شامل، مطابخ ونجارة، وإشراف على التنفيذ.",
   "areaServed": ["القاهرة", "الجيزة", "سوهاج"],
-  "telephone": "+201001234567",
   "email": "hello@arkan.example",
   "openingHours": "Sa-Th 10:00-18:00",
   "priceRange": "1450-3400 EGP/m²"
